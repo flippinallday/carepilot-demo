@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarePilot — Home Care Operations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">CarePilot</div>
+    <nav>
+      <a class="active">Dashboard</a>
+      <a>Schedule</a>
+      <a>Clients</a>
+      <a>Caregivers</a>
+      <a>EVV</a>
+      <a>Billing</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Home care command center</p>
+        <h1>Today’s visits, risks, and revenue in one place.</h1>
+      </div>
+      <button id="addVisit">+ Add visit</button>
+    </header>
+
+    <section class="stats">
+      <article><span id="todayVisits">0</span><small>visits today</small></article>
+      <article><span id="openShifts">0</span><small>open shifts</small></article>
+      <article><span id="evvIssues">0</span><small>EVV issues</small></article>
+      <article><span id="weeklyRevenue">$0</span><small>projected weekly revenue</small></article>
+    </section>
+
+    <section class="grid">
+      <article class="card schedule-card">
+        <div class="card-head">
+          <h2>Live schedule</h2>
+          <select id="statusFilter">
+            <option value="all">All visits</option>
+            <option value="Open">Open</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In progress">In progress</option>
+            <option value="Complete">Complete</option>
+          </select>
+        </div>
+        <div id="schedule" class="list"></div>
+      </article>
+
+      <article class="card">
+        <h2>Care alerts</h2>
+        <div id="alerts" class="list compact"></div>
+      </article>
+    </section>
+
+    <section class="grid three">
+      <article class="card">
+        <h2>Clients</h2>
+        <div id="clients" class="list compact"></div>
+      </article>
+      <article class="card">
+        <h2>Caregivers</h2>
+        <div id="caregivers" class="list compact"></div>
+      </article>
+      <article class="card">
+        <h2>Billing queue</h2>
+        <div id="billing" class="list compact"></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="visitDialog">
+    <form method="dialog">
+      <h2>Add visit</h2>
+      <label>Client <input id="clientInput" placeholder="Client name" required /></label>
+      <label>Time <input id="timeInput" placeholder="2:00 PM - 6:00 PM" required /></label>
+      <label>Caregiver <input id="caregiverInput" placeholder="Unassigned or caregiver name" /></label>
+      <label>Rate <input id="rateInput" type="number" value="36" /></label>
+      <menu>
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="saveVisit" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
